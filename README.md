@@ -2,7 +2,7 @@
 
 Early warning system for software supply chain attacks.
 
-Tocsin detects security incidents from social signals **before CVEs are assigned** — the same approach [FastAlert](https://fastalert.jp/) uses for disaster detection, applied to software vulnerabilities.
+Tocsin detects security incidents from social signals **before CVEs are assigned**. Like a seismograph for software, it picks up the early tremors — GitHub Issues, HN posts, maintainer warnings — that precede formal advisories.
 
 Traditional tools (Dependabot, npm audit, Snyk) only fire after a CVE is published. Tocsin catches the **foreshock**: the GitHub Issues, HN posts, and maintainer warnings that appear hours to days earlier.
 

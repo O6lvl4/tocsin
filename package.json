@@ -1,7 +1,7 @@
 {
   "name": "tocsin",
   "version": "0.1.0",
-  "description": "Early warning system for software supply chain attacks — FastAlert for vulnerabilities",
+  "description": "Early warning system for software supply chain attacks",
   "type": "module",
   "bin": {
     "tocsin": "./bin/tocsin.js"
