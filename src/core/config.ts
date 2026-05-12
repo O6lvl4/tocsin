@@ -30,10 +30,10 @@ const AnalysisConfigSchema = z.object({
 });
 
 const NotificationConfigSchema = z.object({
-  channel: z.enum(["console", "slack", "email"]),
+  channel: z.enum(["console", "slack", "webhook", "email"]),
   enabled: z.boolean().default(true),
   minSeverityScore: z.number().default(0),
-  options: z.record(z.string()).default({}),
+  options: z.record(z.unknown()).default({}),
 });
 
 const StoreConfigSchema = z.object({

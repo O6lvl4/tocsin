@@ -12,6 +12,7 @@ import { HackerNewsSource } from "./sources/HackerNewsSource.js";
 import { GithubIssueSource } from "./sources/GithubIssueSource.js";
 import { ConsoleNotifier } from "./notify/ConsoleNotifier.js";
 import { SlackNotifier } from "./notify/SlackNotifier.js";
+import { WebhookNotifier } from "./notify/WebhookNotifier.js";
 
 export interface ScanResult {
   totalSignals: number;
@@ -231,7 +232,18 @@ function buildNotifiers(config: TocsinConfig): Notifier[] {
         break;
       case "slack":
         if (nc.options.webhookUrl) {
-          notifiers.push(new SlackNotifier(nc.options.webhookUrl));
+          notifiers.push(new SlackNotifier(nc.options.webhookUrl as string));
+        }
+        break;
+      case "webhook":
+        if (nc.options.url) {
+          notifiers.push(new WebhookNotifier({
+            url: nc.options.url as string,
+            method: nc.options.method as string | undefined,
+            headers: nc.options.headers as Record<string, string> | undefined,
+            template: nc.options.template as string | undefined,
+            batchTemplate: nc.options.batchTemplate as string | undefined,
+          }));
         }
         break;
     }

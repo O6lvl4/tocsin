@@ -119,6 +119,17 @@ notifications:
     enabled: true
     options:
       webhookUrl: "https://hooks.slack.com/services/..."
+  - channel: webhook
+    enabled: true
+    options:
+      url: "https://your-endpoint.example.com/tocsin"
+      method: POST
+      headers:
+        Authorization: "Bearer {{MY_TOKEN}}"
+      # Per-alert template (sent as JSON array):
+      template: '{"text": "[{{urgency}}] {{summary}}"}'
+      # Or batch template (sent once for all alerts):
+      # batchTemplate: '{"content": "Tocsin: {{count}} alerts\n{{summaries}}"}'
 
 store:
   type: sqlite
@@ -133,6 +144,36 @@ store:
 | `anthropic` | `provider: anthropic` | Yes (`ANTHROPIC_API_KEY`) | Yes (Haiku → Sonnet) | ~$0.50-2.00/day |
 
 The `anthropic` backend uses a cost optimization strategy: Haiku handles initial classification, escalating to Sonnet only for ambiguous or high-severity signals (~5x cost reduction).
+
+## Notifications
+
+Tocsin supports `console`, `slack`, and generic `webhook` channels.
+
+The `webhook` channel works with any HTTP endpoint. Use it for Discord, LINE Notify, Teams, PagerDuty, or your own backend:
+
+```yaml
+# Discord
+- channel: webhook
+  options:
+    url: "https://discord.com/api/webhooks/ID/TOKEN"
+    batchTemplate: '{"content": "🚨 Tocsin: {{count}} alerts\n{{summaries}}"}'
+
+# LINE Notify
+- channel: webhook
+  options:
+    url: "https://notify-api.line.me/api/notify"
+    headers:
+      Authorization: "Bearer {{LINE_NOTIFY_TOKEN}}"
+    batchTemplate: '{"message": "Tocsin: {{count}} alerts\n{{summaries}}"}'
+```
+
+### Template variables
+
+**Per-alert** (`template`): `{{summary}}`, `{{urgency}}`, `{{severity}}`, `{{severityScore}}`, `{{incidentType}}`, `{{confidence}}`, `{{signalId}}`, `{{packages}}`, `{{directDeps}}`, `{{transitiveDeps}}`, `{{personalImpact}}`
+
+**Batch** (`batchTemplate`): `{{count}}`, `{{actNow}}`, `{{investigate}}`, `{{summaries}}`, `{{verdicts}}` (raw JSON)
+
+Header values support `{{ENV_VAR}}` for secrets.
 
 ## Data sources
 
