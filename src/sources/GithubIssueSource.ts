@@ -130,8 +130,8 @@ export class GithubIssueSource implements Source {
               repo,
               issueNumber: issue.number,
               labels: issue.labels.map((l) =>
-                typeof l === "string" ? l : l.name
-              ),
+                typeof l === "string" ? l : l?.name ?? ""
+              ).filter(Boolean),
               reactions: issue.reactions?.total_count ?? 0,
               comments: issue.comments,
               state: issue.state,

@@ -36,6 +36,7 @@ export class HackerNewsSource implements Source {
       for (const item of items) {
         if (!item || item.type !== "story" || item.dead || item.deleted)
           continue;
+        if (typeof item.time !== "number") continue;
 
         const itemTime = new Date(item.time * 1000);
         if (itemTime < since) continue;

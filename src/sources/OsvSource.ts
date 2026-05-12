@@ -54,6 +54,7 @@ export class OsvSource implements Source {
           if (!result.vulns || result.vulns.length === 0) continue;
 
           const dep = this.dependencies[i + j];
+          if (!dep) continue;
 
           for (const vulnRef of result.vulns) {
             // Fetch full vulnerability details

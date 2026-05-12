@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { homedir } from "node:os";
 import { parse as parseYaml } from "yaml";
 
 const SourceConfigSchema = z.object({
@@ -86,11 +87,7 @@ export function loadConfig(configPath?: string): TocsinConfig {
     }
   }
 
-  const homeConfig = resolve(
-    process.env.HOME || "~",
-    ".tocsin",
-    "config.yaml"
-  );
+  const homeConfig = resolve(homedir(), ".tocsin", "config.yaml");
   if (existsSync(homeConfig)) {
     return parseConfigFile(homeConfig);
   }

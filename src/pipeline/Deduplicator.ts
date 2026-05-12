@@ -33,12 +33,12 @@ function extractCrossSourceKey(signal: RawSignal): string | undefined {
   const text = `${signal.title} ${signal.body}`;
 
   // Match CVE IDs
-  const cveMatch = text.match(/CVE-\d{4}-\d{4,}/);
-  if (cveMatch) return `cve:${cveMatch[0]}`;
+  const cveMatch = text.match(/CVE-\d{4}-\d{4,}/i);
+  if (cveMatch) return `cve:${cveMatch[0].toUpperCase()}`;
 
   // Match GHSA IDs
-  const ghsaMatch = text.match(/GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}/);
-  if (ghsaMatch) return `ghsa:${ghsaMatch[0]}`;
+  const ghsaMatch = text.match(/GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}/i);
+  if (ghsaMatch) return `ghsa:${ghsaMatch[0].toUpperCase()}`;
 
   return undefined;
 }

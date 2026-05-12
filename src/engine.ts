@@ -136,7 +136,7 @@ export class TocsinEngine {
       verdicts = toAnalyze.map((fr) => ({
         signalId: fr.signal.id,
         isSecurityIncident: fr.confidence > 0.3,
-        incidentType: guessIncidentType(fr.matchedKeywords) as import("./core/types.js").IncidentType,
+        incidentType: guessIncidentType(fr.matchedKeywords),
         severity: fr.confidence >= 0.6 ? "high" as const : fr.confidence >= 0.3 ? "medium" as const : "low" as const,
         severityScore: Math.round(fr.confidence * 100),
         affectedPackages: [],
@@ -178,7 +178,7 @@ export class TocsinEngine {
   }
 }
 
-function guessIncidentType(keywords: string[]): string {
+function guessIncidentType(keywords: string[]): import("./core/types.js").IncidentType {
   const kw = keywords.join(" ").toLowerCase();
   if (kw.includes("supply chain") || kw.includes("supply-chain")) return "supply-chain-attack";
   if (kw.includes("credential") || kw.includes("aws_secret") || kw.includes("token")) return "credential-theft";

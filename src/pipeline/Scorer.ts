@@ -81,7 +81,7 @@ function classifyUrgency(
   ) {
     return "investigate";
   }
-  if (personalImpact >= URGENCY_THRESHOLDS["monitor"] || isSecurityIncident) {
+  if (personalImpact >= URGENCY_THRESHOLDS["monitor"] && isSecurityIncident) {
     return "monitor";
   }
   return "informational";

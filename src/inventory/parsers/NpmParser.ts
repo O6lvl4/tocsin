@@ -23,7 +23,8 @@ export class NpmParser implements LockfileParser {
             name,
             version: pkg.version ?? "unknown",
             ecosystem: this.ecosystem,
-            isDirect: !key.includes("node_modules/node_modules/"),
+            // Direct deps: "node_modules/pkg" (one level). Transitive: "node_modules/a/node_modules/b"
+            isDirect: key.split("node_modules/").length === 2,
             lockfilePath: path,
           });
         }

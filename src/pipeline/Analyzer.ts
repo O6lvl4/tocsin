@@ -59,7 +59,7 @@ class AnthropicBackend implements LLMBackend {
       messages: [{ role: "user", content: prompt }],
     });
     return {
-      text: response.content[0].type === "text" ? response.content[0].text : "",
+      text: response.content[0]?.type === "text" ? response.content[0].text : "",
       model,
       promptTokens: response.usage.input_tokens,
       completionTokens: response.usage.output_tokens,

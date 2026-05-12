@@ -242,7 +242,7 @@ export class SqliteStore {
       isDirect: row.is_direct === 1,
       lockfilePath: row.lockfile_path,
       parentChain: row.parent_chain
-        ? JSON.parse(row.parent_chain)
+        ? safeJsonParse<string[]>(row.parent_chain, [])
         : undefined,
     };
   }
@@ -258,7 +258,7 @@ export class SqliteStore {
       isDirect: row.is_direct === 1,
       lockfilePath: row.lockfile_path,
       parentChain: row.parent_chain
-        ? JSON.parse(row.parent_chain)
+        ? safeJsonParse<string[]>(row.parent_chain, [])
         : undefined,
     }));
   }
@@ -379,8 +379,18 @@ function rowToSignal(row: SignalRow): RawSignal {
     author: row.author ?? "",
     createdAt: new Date(row.created_at),
     fetchedAt: new Date(row.fetched_at),
-    metadata: row.metadata ? JSON.parse(row.metadata) : {},
+    metadata: safeJsonParse(row.metadata),
   };
+}
+
+function safeJsonParse<T = Record<string, unknown>>(str: string | null, fallback?: T): T {
+  const def = (fallback ?? {}) as T;
+  if (!str) return def;
+  try {
+    return JSON.parse(str) as T;
+  } catch {
+    return def;
+  }
 }
 
 export type { VerdictRow };
