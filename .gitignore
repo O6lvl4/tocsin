@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+tocsin.config.yaml
+tocsin.config.yml
+.tocsinrc.yaml
+.tocsinrc.yml
